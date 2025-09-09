@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christliches Werwolf-Spiel</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+    background: #fdf6e3;
+  }
+  h1 { color: #2c3e50; }
+  h2 { margin-top: 30px; }
+  .role-input { margin: 10px; }
+  input[type=number] { width: 60px; font-size: 1em; text-align: center; }
+  button {
+    font-size: 1.2em;
+    padding: 10px 20px;
+    margin: 15px;
+    cursor: pointer;
+    border-radius: 10px;
+    border: none;
+    background-color: #3498db;
+    color: white;
+  }
+  button:hover { background-color: #2980b9; }
+  #role { font-size: 2em; margin-top: 30px; color: #e74c3c; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Christliches Werwolf-Spiel</h1>
+
+<div id="setup">
+  <h2>Rollen einstellen</h2>
+  <div class="role-input">Pharisäer: <input type="number" id="Pharisäer" min="0" value="2"></div>
+  <div class="role-input">Schutzengel: <input type="number" id="Schutzengel" min="0" value="1"></div>
+  <div class="role-input">Engel des Todes: <input type="number" id="Engel des Todes" min="0" value="1"></div>
+  <div class="role-input">Paulus: <input type="number" id="Paulus" min="0" value="1"></div>
+  <div class="role-input">Simson: <input type="number" id="Simson" min="0" value="1"></div>
+  <div class="role-input">Amerikaner: <input type="number" id="Amerikaner" min="0" value="1"></div>
+  <div class="role-input">Priester: <input type="number" id="Priester" min="0" value="1"></div>
+  <div class="role-input">Prophet: <input type="number" id="Prophet" min="0" value="1"></div>
+  <div class="role-input">Pastor: <input type="number" id="Pastor" min="0" value="1"></div>
+  <div class="role-input">Henoch: <input type="number" id="Henoch" min="0" value="1"></div>
+  <button onclick="startGame()">Spiel starten</button>
+</div>
+
+<div id="game" style="display:none;">
+  <h2>Karte ziehen</h2>
+  <button onclick="drawRole()">Karte ziehen</button>
+  <div id="role"></div>
+</div>
+
+<script>
+let roles = [];
+
+function startGame() {
+  roles = [];
+  const roleNames = ["Pharisäer","Schutzengel","Engel des Todes","Paulus","Simson","Amerikaner","Priester","Prophet","Pastor","Henoch"];
+  roleNames.forEach(name => {
+    let count = parseInt(document.getElementById(name).value);
+    for(let i=0; i<count; i++) {
+      roles.push(name);
+    }
+  });
+  // Rollenliste speichern, damit alle Geräte dieselbe Liste nutzen können
+  localStorage.setItem("roles", JSON.stringify(roles));
+  document.getElementById("setup").style.display = "none";
+  document.getElementById("game").style.display = "block";
+}
+
+function drawRole() {
+  let stored = JSON.parse(localStorage.getItem("roles"));
+  if (!stored || stored.length === 0) {
+    document.getElementById("role").innerText = "Alle Rollen sind verteilt!";
+    return;
+  }
+  let index = Math.floor(Math.random() * stored.length);
+  let role = stored[index];
+  document.getElementById("role").innerText = "Deine Rolle: " + role;
+  // Rolle entfernen
+  stored.splice(index, 1);
+  localStorage.setItem("roles", JSON.stringify(stored));
+}
+</script>
+
+</body>
+</html>
